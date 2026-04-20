@@ -1,0 +1,72 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { ExternalLink, Layers, Terminal } from 'lucide-react';
+import { RESUME_DATA } from '../data';
+
+export const Projects: React.FC = () => {
+  return (
+    <section id="projects" className="py-24 px-6 md:px-12 lg:px-24">
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-16">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-4 mb-4"
+          >
+            <span className="h-[1px] w-12 bg-white/30" />
+            <h2 className="text-xs font-mono uppercase tracking-[0.4em] text-white/50">Showcase</h2>
+          </motion.div>
+          <h3 className="text-4xl md:text-5xl font-display font-light">Featured Projects</h3>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {RESUME_DATA.projects.map((project, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="glass-card group flex flex-col p-8 hover:bg-white/[0.05] transition-all cursor-default"
+            >
+              <div className="flex justify-between items-start mb-12">
+                <div className="p-3 glass-card text-cyan-400">
+                  <Terminal className="w-6 h-6" />
+                </div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-white/30">
+                  {project.year}
+                </div>
+              </div>
+
+              <div className="flex-1">
+                <h4 className="text-xl font-display font-medium text-white mb-2 group-hover:text-cyan-400 transition-colors">
+                  {project.title}
+                </h4>
+                <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 mb-6">
+                  <Layers className="w-3 h-3" />
+                  {project.source}
+                </div>
+                
+                <ul className="space-y-4">
+                  {project.bullets.map((bullet, idx) => (
+                    <li key={idx} className="flex gap-4 text-sm text-white/50 leading-relaxed">
+                      <span className="h-px w-3 bg-white/20 mt-2.5 shrink-0" />
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-12 pt-6 border-t border-white/5 opacity-0 group-hover:opacity-100 transition-all flex justify-end">
+                 <div className="text-xs font-black uppercase tracking-widest text-cyan-400 flex items-center gap-2">
+                    Details <ExternalLink className="w-3 h-3" />
+                 </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
